@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Totally Normal Website</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <nav id="top-nav" class="top-nav">
+            <button data-target="chat" class="nav-btn active">Chatbot</button>
+            <button data-target="quiz" class="nav-btn">Roast Quiz</button>
+            <button data-target="camera" class="nav-btn">Face Scanner</button>
+            <button data-target="game" class="nav-btn">Fun Game</button>
+            <button data-target="ball" class="nav-btn">Catch It</button>
+            <button id="voice-toggle" class="voice-btn">🔊 Voice On</button>
+        </nav>
+
+        <!-- Section 1: Chatbot -->
+        <section id="chat" class="active-section">
+            <div class="panel">
+                <h2>Friendly AI Chat</h2>
+                <div class="chat-window" id="chat-window">
+                    <div class="message ai">Hi! I am a friendly AI. What's your name?</div>
+                </div>
+                <div class="input-area">
+                    <input type="text" id="chat-input" placeholder="Say something...">
+                    <button id="chat-btn">Send</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1.5: Roast Quiz -->
+        <section id="quiz" class="hidden-section">
+            <div class="panel">
+                <h2>Roast Quiz</h2>
+                <p>Let's see if you have any basic knowledge.</p>
+                <div id="quiz-container">
+                    <p id="quiz-question" style="font-weight:bold; margin-bottom:1rem;">Question: What is 2 + 2?</p>
+                    <div class="input-area">
+                        <input type="text" id="quiz-input" placeholder="Your answer...">
+                        <button id="quiz-btn">Submit</button>
+                    </div>
+                    <div id="quiz-result" class="hidden result-box"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Camera Roast -->
+        <section id="camera" class="hidden-section">
+            <div class="panel">
+                <h2>Advanced Face Analyzer</h2>
+                <p>Allow camera access so we can tell you your best features.</p>
+                <div class="video-container">
+                    <video id="webcam" autoplay playsinline></video>
+                    <canvas id="canvas" style="display:none;"></canvas>
+                </div>
+                <button id="snap-btn" class="primary-btn">Analyze My Face</button>
+                <div id="camera-result" class="hidden result-box"></div>
+            </div>
+        </section>
+
+        <!-- Section 3: Joke Game -->
+        <section id="game" class="hidden-section">
+            <div class="panel">
+                <h2>Guess The Number</h2>
+                <p>I'm thinking of a number between 1 and 10.</p>
+                <div class="input-area">
+                    <input type="number" id="game-input" placeholder="Your guess..." min="1" max="10">
+                    <button id="game-btn">Guess</button>
+                </div>
+                <div id="game-result" class="hidden result-box"></div>
+            </div>
+        </section>
+
+        <!-- Section 4: Catch the Ball -->
+        <section id="ball" class="hidden-section">
+            <div class="panel transparent-panel">
+                <h2>Catch The Ball</h2>
+                <p>Just click the red ball to win $1,000,000!</p>
+                <div id="game-area">
+                    <div id="the-ball"></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- BSOD Overlay -->
+        <div id="bsod" class="hidden">
+            <div class="bsod-content">
+                <h1>:(</h1>
+                <p>Your PC ran into a problem and needs to restart. We're just collecting some error info, and then we'll restart for you.</p>
+                <p>20% complete</p>
+                <br>
+                <p>For more information about this issue and possible fixes, visit https://windows.com/stopcode</p>
+                <p>If you call a support person, give them this info:<br>Stop code: CRITICAL_PROCESS_DIED_BECAUSE_YOU_CAUGHT_THE_BALL</p>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
